@@ -1,4 +1,6 @@
 # 3-D Secure Authentication
+
+## Custom Activity
 To support 3-D Secure 1.0 transactions, the Gateway SDK provides an activity you may include in your app to help display HTML content and handle web-page redirects. You must first add the activity to your AndroidManifest.xml file:
 
 ```xml
@@ -44,4 +46,13 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 
     super.onActivityResult(requestCode, resultCode, data);
 }
+```
+
+For added convenience, the Gateway class offers 2 methods to handle the lifecycle of the activity. To quickly launch the activity, you may call:
+
+```java
+Gateway gateway = new Gateway();
+String html = "<html>HTML returned from Gateway Check 3DS Enrollment call</html>";
+String title = "Title shown in toolbar";
+gateway.start3DSecureActivity(activity, html, title);
 ```
