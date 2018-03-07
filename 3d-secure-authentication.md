@@ -1,7 +1,7 @@
 # 3-D Secure Authentication
 
-## Custom Activity
-To support 3-D Secure 1.0 transactions, the Gateway SDK provides an activity you may include in your app to help display HTML content and handle web-page redirects. You must first add the activity to your AndroidManifest.xml file:
+## Registering the Custom Activity
+To support 3-D Secure 1.0 transactions, the Gateway SDK provides an activity you may include in your app to help display HTML content and handle web-page redirects. You must first add the activity to your `AndroidManifest.xml` file:
 
 ```xml
 <activity
@@ -9,50 +9,84 @@ To support 3-D Secure 1.0 transactions, the Gateway SDK provides an activity you
     android:label="@string/gateway_3d_secure_authentication" />
 ```
 
-To make use of this Activity, you must provide it with the HTML returned from the Check 3DS Enrollment call:
+## Implementation
+
+#### Option 1
+After you have received a CARD_ENROLLED response from the Check 3DS Enrollment method, you should provide it with the HTML returned from the Check 3DS Enrollment call:
 
 ```java
 Intent intent = new Intent(this, Gateway3DSecureActivity.class);
-intent.putExtra(Gateway3DSecureActivity.EXTRA_HTML, html); // required
-intent.putExtra(Gateway3DSecureActivity.EXTRA_TITLE, title);
+intent.putExtra(Gateway3DSecureActivity.EXTRA_HTML, html);
+intent.putExtra(Gateway3DSecureActivity.EXTRA_TITLE, title); // optional
 
 startActivityForResult(intent, YOUR_3DS_REQUEST_CODE);
 ```
 
-The authentication lifecycle will take place within the WebView contained in this activity and a status message (or error) will be returned to the calling Activity. To capture this return data, you should override the onActivityResult method within your activity.
+The authentication lifecycle will take place within the `WebView` contained in this activity and a status message (or error) will be returned to the calling activity. To capture this return data, you should override the `onActivityResult()` method within your activity:
 
 ```java
 @Override
 protected void onActivityResult(int requestCode, int resultCode, Intent data) {
     if (requestCode == YOUR_3DS_REQUEST_CODE) {
         if (resultCode == Activity.RESULT_OK) {
-            // get the basic txn details
-            String threeDSecureId = data.getStringExtra(Gateway3DSecureActivity.EXTRA_3D_SECURE_ID);
-            SummaryStatus summaryStatus = (SummaryStatus) data.getSerializableExtra(Gateway3DSecureActivity.EXTRA_SUMMARY_STATUS);
-
-            // check if there was an error during 3DS auth
-            boolean error = data.getBooleanExtra(Gateway3DSecureActivity.EXTRA_ERROR, true);
-            if (error) {
-                // TODO do something on error
-            } else {
-                // TODO do something on success
+            // check for error
+            String errorMessage = data.getStringExtra(Gateway3DSecureActivity.EXTRA_ERROR);
+            if (errorMessage != null) {
+                // TODO handle 3DS error
+                return;
             }
+
+            // get the basic transaction details
+            String threeDSecureId = data.getStringExtra(Gateway3DSecureActivity.EXTRA_3D_SECURE_ID);
+            String summaryStatus = data.getStringExtra(Gateway3DSecureActivity.EXTRA_SUMMARY_STATUS);
+
+            // TODO handle 3DS complete
         } else {
-            // TODO do something on cancel
+            // TODO handle 3DS cancel
         }
-
-        return;
+    } else {
+        super.onActivityResult(requestCode, resultCode, data);
     }
-
-    super.onActivityResult(requestCode, resultCode, data);
 }
 ```
 
-For added convenience, the Gateway class offers 2 methods to handle the lifecycle of the activity. To quickly launch the activity, you may call:
+#### Option 2
+For added convenience, you may instead use the 2 static helper methods provided by the `Gateway` class to manage the lifecycle of the activity. After you have received a CARD_ENROLLED response from the Check 3DS Enrollment method, you may call:
 
 ```java
-Gateway gateway = new Gateway();
-String html = "<html>HTML returned from Gateway Check 3DS Enrollment call</html>";
-String title = "Title shown in toolbar";
-gateway.start3DSecureActivity(activity, html, title);
+String html = "<html>HTML returned from Gateway Check 3DS Enrollment method</html>";
+String title = "Title shown in toolbar"; // optional
+
+Gateway.start3DSecureActivity(activity, html, title);
+```
+
+To simplify handling the callback lifecycle of the activity, you should also implement the `Gateway3DSecureCallback` interface and use the following handler method during `onActivityResult()`:
+
+```java
+public class YourActivity extends AppCompatActivity implements Gateway3DSecureCallback {
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (Gateway.handle3DSecureResult(requestCode, resultCode, data, this)) {
+            return;
+        }
+
+        super.onActivityResult(requestCode, resultCode, data);
+    }
+
+    @Override
+    public void on3DSecureCancel() {
+        // TODO handle 3DS cancel
+    }
+
+    @Override
+    public void on3DSecureError(String errorMessage) {
+        // TODO handle 3DS error
+    }
+
+    @Override
+    public void on3DSecureComplete(String summaryStatus, String threeDSecureId) {
+        // TODO handle 3DS complete
+    }
+}
 ```
