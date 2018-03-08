@@ -10,9 +10,10 @@ To support 3-D Secure 1.0 transactions, the Gateway SDK provides an activity you
 ```
 
 ## Implementation
+There are 2 options for implementing the custom activity into your app. For simplicity, we are illustrating the solution using `pageGenerationMode = 'SIMPLE'`
 
 #### Option 1
-After you have received a CARD_ENROLLED response from the Check 3DS Enrollment method, you should provide it with the HTML returned from the Check 3DS Enrollment call:
+After checking if the card is enrolled in 3DS, you should provide the activity with the HTML returned in the `3DSecure.authenticationRedirect.simple.htmlBodyContent` field. You may also optionally provide a custom title to display in the toolbar:
 
 ```java
 Intent intent = new Intent(this, Gateway3DSecureActivity.class);
