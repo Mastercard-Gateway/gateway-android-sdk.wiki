@@ -1,5 +1,9 @@
 # 3-D Secure Authentication
 
+## Basic 3DS Flow Diagram
+
+![3DS Flow](./3ds-flow.png "3DS Flow")
+
 ## Registering the Custom Activity
 To support 3-D Secure 1.0 transactions, the Gateway SDK provides an activity you may include in your app to help display HTML content and handle web-page redirects. You must first add the activity to your `AndroidManifest.xml` file:
 
@@ -52,7 +56,7 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 ```
 
 #### Option 2
-For added convenience, you may instead use the 2 static helper methods provided by the `Gateway` class to manage the lifecycle of the activity. After you have received a CARD_ENROLLED response from the Check 3DS Enrollment method, you may call:
+For added convenience, you may instead use the 2 static helper methods provided by the `Gateway` class to manage the lifecycle of the activity:
 
 ```java
 String html = "<html>HTML returned from Gateway Check 3DS Enrollment method</html>";
