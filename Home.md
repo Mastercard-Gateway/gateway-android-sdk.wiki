@@ -2,7 +2,7 @@
 
 ## Basic Payment Flow Diagram
 
-![Payment Flow](./payment-flow.png "payment Flow")
+![Payment Flow](images/payment-flow.png "Payment Flow")
 
 ## Configuring the SDK
 

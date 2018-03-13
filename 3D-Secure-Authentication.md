@@ -2,7 +2,7 @@
 
 ## Basic 3DS Flow Diagram
 
-![3DS Flow](./3ds-flow.png "3DS Flow")
+![3DS Flow](images/3ds-flow.png "3DS Flow")
 
 ## Registering the Custom Activity
 To support 3-D Secure 1.0 transactions, the Gateway SDK provides an activity you may include in your app to help display HTML content and handle web-page redirects. You must first add the activity to your `AndroidManifest.xml` file:
