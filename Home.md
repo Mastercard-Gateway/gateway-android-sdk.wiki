@@ -51,5 +51,3 @@ GatewayMap request = new GatewayMap()
 
 gateway.updateSession(sessionId, apiVersion, request, callback);
 ```
-
-[RxJava2]: https://github.com/ReactiveX/RxJava
