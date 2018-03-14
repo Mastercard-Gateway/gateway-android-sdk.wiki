@@ -57,3 +57,8 @@ GatewayMap request = new GatewayMap()
 
 gateway.updateSession(sessionId, apiVersion, request, callback);
 ```
+
+
+## 3-D Secure Authentication
+
+For more information, visit the [3-D Secure Authentication wiki page](3d-secure-authentication)

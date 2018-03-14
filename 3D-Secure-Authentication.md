@@ -45,7 +45,7 @@ To support 3-D Secure 1.0 transactions, the Gateway Android SDK provides an acti
 
 ## Implementation
 There are 2 options for implementing the custom activity into your app.  
-\*Refer to the [basic transaction lifecycle documentation](Home) for information on how to collect card information with the SDK.
+\*Refer to the [Basic Transaction Lifecycle wiki page](Home) for information on how to collect card information with the SDK.
 
 
 ### Option 1
