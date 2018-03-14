@@ -4,12 +4,16 @@
 
 ![Payment Flow](images/payment-flow.png "Payment Flow")
 
+
 ### Components
+
 * **Merchant Mobile App:** A mobile app integrated with the Gateway Mobile SDK
 * **Merchant Web Service:** A web service, hosted and maintained on the merchant's servers, which will handle sending authenticated requests to the Gateway.
 * **Gateway:** An instance of your Gateway provider.
 
+
 ### Steps
+
 1. The mobile app requests a new Session from the merchant service. This is an authenticated call, meaning it requires a private API password, which is why it needs to be carried out on a secure server, rather than the mobile device.
 2. The merchant service calls Create a Session on the Gateway.
 3. Information about the newly created session is returned to the merchant service, including the Session Id.
@@ -21,8 +25,10 @@
 9. The Gateway returns the summary of the transaction attempt to the merchant service.
 10. The success / fail status is returned to the mobile app.
 
+
 ## Implementation
-To help alleviate the worry of passing card information through your servers, the SDK provides a method to update a session with card data directly with the Gateway. Using an existing Session Id, you may pass card information directly to the `Gateway` object:
+
+Using an existing Session Id, you may pass card information directly to the `Gateway` object:
 
 ```java
 GatewayCallback callback = new GatewayCallback() {

@@ -4,6 +4,7 @@
 
 ![3DS Flow](images/3ds-flow.png "3DS Flow")
 
+
 ### Components
 * **Merchant Mobile App:** A mobile app integrated with the Gateway Mobile SDK
 * **Merchant Web Service:** A web service, hosted and maintained on the merchant's servers, which will handle sending authenticated requests to the Gateway.
@@ -11,6 +12,7 @@
 * **Gateway SDK 3DS Web View:** A component of the SDK that help render web pages required during the 3DS authentication flow.
 * **Issuer Authentication Page:** A web page, hosted by the issuing bank of the card being processed. This page will prompt a card holder for additional authentication information then redirect the response to a page hosted on the merchant's servers.
 * **Merchant Redirect Page:** A landing page that accepts the Issuer's ACS response data and processes it with the Gateway. The resulting information is then sent back to the mobile app by appending it to a custom URL and redirecting the browser. See [Merchant Redirect Page](#merchant-redirect-page) below for more information.
+
 
 ### Steps
 1. The mobile app requests a new Session from the merchant service. This is an authenticated call, meaning it requires a private API password, which is why it needs to be carried out on a secure server, rather than the mobile device.
@@ -30,6 +32,7 @@
 15. The Gateway returns the summary of the transaction attempt to the merchant service.
 16. The success / fail status is returned to the mobile app.
 
+
 ## Configuration
 To support 3-D Secure 1.0 transactions, the Gateway Android SDK provides an activity you may include in your app to help display HTML content and handle web-page redirects. You must first add the activity to your `AndroidManifest.xml` file:
 
@@ -39,11 +42,13 @@ To support 3-D Secure 1.0 transactions, the Gateway Android SDK provides an acti
     android:label="@string/gateway_3d_secure_authentication" />
 ```
 
+
 ## Implementation
 There are 2 options for implementing the custom activity into your app.  
 \*Refer to the [basic transaction lifecycle documentation](Home) for information on how to collect card information with the SDK.
 
-#### Option 1
+
+### Option 1
 After checking if the card is enrolled in 3DS, you should provide the activity with the HTML returned in the `3DSecure.authenticationRedirect.simple.htmlBodyContent` field. You may also optionally provide a custom title to display in the toolbar:
 
 ```java
@@ -82,7 +87,8 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 }
 ```
 
-#### Option 2
+
+### Option 2
 For added convenience, you may instead use the 2 static helper methods provided by the `Gateway` class to manage the lifecycle of the activity:
 
 ```java
@@ -122,6 +128,7 @@ public class YourActivity extends AppCompatActivity implements Gateway3DSecureCa
     }
 }
 ```
+
 
 ## Merchant Redirect Page
 When 3-D Secure authentication completes, the Issuer's ACS will redirect the phone's browser to the URL provided during **Check Enrollment Status**. For apps using the Gateway SDK, this is expected to be a URL to a page hosted by your merchant service. That page should accept the `PaRes` data from the redirect and process it with the Gateway using the Process ACS Result method. The response data from this call should be placed in a mobile-specific redirect URL containing `summaryStatus` and `3DSecureID`. The structure of that URL should be `gatewaysdk://3dsecure?summaryStatus=&3DSecureId=`. This is the URL pattern that signals to the SDK that 3-D Secure authentication is complete and the result has been processed. The SDK will then deliver the message back to the app thru the appropriate callback method.
