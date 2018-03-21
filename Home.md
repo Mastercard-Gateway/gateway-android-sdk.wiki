@@ -61,4 +61,15 @@ gateway.updateSession(sessionId, apiVersion, request, callback);
 
 ## 3-D Secure Authentication
 
+3-D Secure Authentication provides an extra layer of security by requiring card holders to authenticate a transaction with their card issuer. The SDK supports 3DS 1.0 by providing a web view to help complete the authentication process.
+
 For more information, visit the [3-D Secure Authentication wiki page](3d-secure-authentication)
+
+
+## Tokenization
+
+The SDK provides support to update a Session with card information, and you can use that Session to perform several operations with the Gateway. Tokenization provides a way to retain a card on file, and can be performed on your server with a valid Session. To use the mobile SDK to facilitate creating a card token, follow these steps:
+
+1. Create and Update a Session using the SDK as illustrated in steps 1 - 6 above.
+2. Return the Session Id to your server and call the Create or Update Token method on the Gateway with your private API credentials.
+3. A token id is returned and can be retained on your servers as a card-on-file.
