@@ -1,5 +1,15 @@
 # 3-D Secure Authentication
 
+* [Basic 3-D Secure Transaction Lifecycle](#basic-3-d-secure-transaction-lifecycle)
+  * [Components](#components)
+  * [Steps](#steps)
+* [Configuration](#configuration)
+* [Implementation](#implementation)
+  * [Option 1](#option-1)
+  * [Option 2](#option-2)
+* [Merchant Redirect Page](#merchant-redirect-page)
+
+
 ## Basic 3-D Secure Transaction Lifecycle
 
 ![3DS Flow](images/3ds-flow.png "3DS Flow")
