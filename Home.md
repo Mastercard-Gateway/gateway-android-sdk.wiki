@@ -74,6 +74,11 @@ gateway.updateSession(sessionId, apiVersion, request, callback);
 For more information, visit the [3-D Secure Authentication wiki page](3d-secure-authentication)
 
 
+## Google Pay
+
+For more information on integrating Google Pay with the Gateway SDK, refer to the [Google Pay wiki page](google-pay)
+
+
 ## Tokenization
 
 The SDK provides support to update a Session with card information, and you can use that Session to perform several operations with the Gateway. Tokenization provides a way to retain a card on file, and can be performed on your server with a valid Session. To use the mobile SDK to facilitate creating a card token, follow these steps:
