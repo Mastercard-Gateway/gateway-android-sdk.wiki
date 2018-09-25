@@ -5,6 +5,7 @@
   * [Steps](#steps)
 * [Implementation](#implementation)
 * [3-D Secure Authentication](#3-d-secure-authentication)
+* [Google Pay](#google-pay)
 * [Tokenization](#tokenization)
 
 
