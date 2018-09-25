@@ -20,7 +20,7 @@ JSONObject getTokenizationSpecification() throws JSONException {
             .put("type", "PAYMENT_GATEWAY")
             .put("parameters", new JSONObject()
                     .put("gateway", "mpgs")
-                    .put("gatewayMerchantId", "YOU_MERCHANT_ID"));
+                    .put("gatewayMerchantId", "YOUR_MERCHANT_ID"));
 }
 ```
 
@@ -29,7 +29,7 @@ The Gateway SDK offers a Google Pay lifecycle handler for added convenience. You
 ```java
 /**
  * This is a shortened version of the CollectCardInfoActivity class in the sample app.
-**/
+ */
 public class YourActivity extends AppCompatActivity {
 
     GooglePayCallback googlePayCallback = new GooglePayCallback();
@@ -64,8 +64,11 @@ public class YourActivity extends AppCompatActivity {
             // refer to sample app for full example
             PaymentDataRequest request = PaymentDataRequest.fromJson(getPaymentDataRequest().toString());
             if (request != null) {
-                // Use the Gateway convenience handler for launching the Google Pay flow
+
+                // In order to use the Gateway result handler,
+                // you must use the Gateway convenience method for launching the Google Pay flow
                 Gateway.requestGooglePayData(paymentsClient, request, this);
+
             }
         } catch (JSONException e) {
             Toast.makeText(this, "Could not request payment data", Toast.LENGTH_SHORT).show();
