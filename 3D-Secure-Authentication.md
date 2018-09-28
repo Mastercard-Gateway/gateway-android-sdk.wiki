@@ -36,7 +36,7 @@
 9. An enrollment status message is returned to the merchant service, including HTML needed in the mobile SDK web view. (There are 2 methods of generating this initial 3DS page. For simplicity, we are illustrating a solution using `pageGenerationMode = 'SIMPLE'`)
 10. The enrollment status and HTML is then returned to the mobile app.
 11. If enrolled, the mobile app passes the HTML (and an optional page title) to the SDK-provided 3DS web view, where the card holder carries out authentication with their Issuer. If not enrolled, skip to step 13.
-12. After authentication, the Issuer redirects response data to a Merchant Redirect Page. That page process this data and passes back the `summaryStatus` and `3DSecureId` to the app using a custom URL scheme.
+12. After authentication, the Issuer redirects response data to a Merchant Redirect Page. That page process this data and passes back the full `acsResult` JSON payload to the app using a custom URL scheme.
 13. The app then requests to complete the transaction by sending the `3DSecureId` to the merchant service.
 14. The merchant service performs the appropriate transaction operation with the Gateway.
 15. The Gateway returns the summary of the transaction attempt to the merchant service.
@@ -83,9 +83,9 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
                 return;
             }
 
-            // get the basic transaction details
-            String threeDSecureId = data.getStringExtra(Gateway3DSecureActivity.EXTRA_3D_SECURE_ID);
-            String summaryStatus = data.getStringExtra(Gateway3DSecureActivity.EXTRA_SUMMARY_STATUS);
+            // get the acs result
+            String acsResultJson = data.getStringExtra(Gateway3DSecureActivity.EXTRA_ACS_RESULT);
+            GatewayMap acsResult = new GatewayMap(acsResultJson);
 
             // TODO handle 3DS complete
         } else {
@@ -123,22 +123,17 @@ public class YourActivity extends AppCompatActivity implements Gateway3DSecureCa
     }
 
     @Override
+    public void on3DSecureComplete(GatewayMap acsResult) {
+        // TODO handle 3DS complete
+    }
+
+    @Override
     public void on3DSecureCancel() {
         // TODO handle 3DS cancel
-    }
-
-    @Override
-    public void on3DSecureError(String errorMessage) {
-        // TODO handle 3DS error
-    }
-
-    @Override
-    public void on3DSecureComplete(String summaryStatus, String threeDSecureId) {
-        // TODO handle 3DS complete
     }
 }
 ```
 
 
 ## Merchant Redirect Page
-When 3-D Secure authentication completes, the Issuer's ACS will redirect the phone's browser to the URL provided during **Check Enrollment Status**. For apps using the Gateway SDK, this is expected to be a URL to a page hosted by your merchant service. That page should accept the `PaRes` data from the redirect and process it with the Gateway using the Process ACS Result method. The response data from this call should be placed in a mobile-specific redirect URL containing `summaryStatus` and `3DSecureID`. The structure of that URL should be `gatewaysdk://3dsecure?summaryStatus=&3DSecureId=`. This is the URL pattern that signals to the SDK that 3-D Secure authentication is complete and the result has been processed. The SDK will then deliver the message back to the app thru the appropriate callback method.
+When 3-D Secure authentication completes, the Issuer's ACS will redirect the phone's browser to the URL provided during **Check Enrollment Status**. For apps using the Gateway SDK, this is expected to be a URL to a page hosted by your merchant service. That page should accept the `PaRes` data from the redirect and process it with the Gateway using the Process ACS Result method. The response data from this call should be placed in a mobile-specific redirect URL containing `acsResult` as a query parameter. The structure of that URL should be `gatewaysdk://3dsecure?acsResult={full-ACS-Result-json}`. Redirecting to this URL signals to the SDK that 3-D Secure authentication is complete and the result has been processed. The SDK will recognize the redirect and deliver the ACS result back to the app thru the appropriate callback method.

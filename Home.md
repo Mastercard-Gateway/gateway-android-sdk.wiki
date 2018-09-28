@@ -5,6 +5,7 @@
   * [Steps](#steps)
 * [Implementation](#implementation)
 * [3-D Secure Authentication](#3-d-secure-authentication)
+* [Google Pay](#google-pay)
 * [Tokenization](#tokenization)
 
 
@@ -72,6 +73,11 @@ gateway.updateSession(sessionId, apiVersion, request, callback);
 3-D Secure Authentication provides an extra layer of security by requiring card holders to authenticate a transaction with their card issuer. The SDK supports 3DS 1.0 by providing a web view to help complete the authentication process.
 
 For more information, visit the [3-D Secure Authentication wiki page](3d-secure-authentication)
+
+
+## Google Pay
+
+For more information on integrating Google Pay with the Gateway SDK, refer to the [Google Pay wiki page](google-pay)
 
 
 ## Tokenization
